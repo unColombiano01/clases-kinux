@@ -1,0 +1,79 @@
+**REGISTRO INSCRIPCION DE ESTUDIANTES**
+Algoritmo MatriculaUniversitaria 
+
+//DECLARAR VARIABLES 
+	Definir Nombre, ID, NivelAcademico, Descuento Como Caracter 	
+    Definir PromedioAnterior Como Real 
+	Definir Semestre, Monto, ValTecnico, ValTecnologo, ValProfesional 	Como Entero 
+	Definir PendienteAcademico Como Logico 
+
+//ASIGNAR VALORES 
+	ValTecnico ← 800000 
+	ValTecnologo ← 1200000 
+	ValProfesional ← 2000000 
+
+//INGRESAR DATOS CORRESPONDIENTES A INSCRITOS 
+
+	Escribir "Resumen de precios base de matrícula:" 
+	Escribir "Técnico: ", ValTecnico 
+	Escribir "Tecnólogo: ", ValTecnologo 
+	Escribir "Profesional: ", ValProfesional 
+
+	Escribir " " Escribir "Ingrese el nombre del estudiante:" 
+	Leer Nombre 
+
+	Escribir "Ingrese el número de identificación (ID):"
+	Leer ID 
+
+	Escribir "Ingrese el nivel académico (tecnico, tecnologo o 	profesional):"
+	Leer NivelAcademico
+
+
+	Si NivelAcademico = "tecnico" Entonces 
+		Monto ← ValTecnico 
+	SiNo
+		Si NivelAcademico = "tecnologo" Entonces 
+			Monto ←ValTecnologo 
+		SiNo 
+			Si NivelAcademico = "profesional" Entonces 
+				Monto ← ValProfesional 
+			FinSi 
+		FinSi 
+	FinSi 
+
+
+	Escribir "Ingrese el número de semestre a inscribir:" 
+	Leer Semestre
+
+ 	Escribir "Ingrese el promedio del período anterior:" 
+	Leer 	PromedioAnterior 
+
+	Escribir "¿Tiene materias pendientes del período anterior 	(VERDADERO / FALSO): " 
+	Leer PendienteAcademico 
+
+//REALIZAR VALIDACIONES 
+
+	Si Semestre = 1 Entonces 
+		Descuento ← "Estudiante nuevo" 
+		Monto ← Monto * 0.95 
+	SiNo 
+		Si PromedioAnterior >= 4.5 Entonces 
+			Descuento ← "Promedio superior" 
+			Monto ← Monto * 0.90 
+		SiNo 
+			Si PendienteAcademico = VERDADERO Entonces 					Descuento ← "Pendiente Académico" 
+				Monto ← Monto * 1.15 
+			FinSi 
+		FinSi 
+	FinSi 
+
+	Escribir " " 
+	Escribir “==============================================" 
+	Escribir " RESULTADOS DE MATRÍCULA" 
+	Escribir "==============================================" 
+	Escribir "Nombre del estudiante: ", Nombre 
+	Escribir "ID del estudiante: ", ID 
+	Escribir "Semestre actual: ", Semestre 
+	Escribir "Descuento o recargo aplicado: ", Descuento
+
+FinAlgoritmo
