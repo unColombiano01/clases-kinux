@@ -1,79 +1,109 @@
-**REGISTRO INSCRIPCION DE ESTUDIANTES**
+**MATRICULA UNIVERSITARIA**
+
 Algoritmo MatriculaUniversitaria 
-
-//DECLARAR VARIABLES 
-	Definir Nombre, ID, NivelAcademico, Descuento Como Caracter 	
-    Definir PromedioAnterior Como Real 
-	Definir Semestre, Monto, ValTecnico, ValTecnologo, ValProfesional 	Como Entero 
+	
+	//DECLARAR VARIABLES 
+	Definir Nombre, ID, Descuento Como Caracter 	
+	Definir PromedioAnterior Como Real 
+	Definir Semestre, ValTecnico, ValTecnologo, ValProfesional, Monto, NivelAcademico Como Entero 
 	Definir PendienteAcademico Como Logico 
-
-//ASIGNAR VALORES 
-	ValTecnico ← 800000 
-	ValTecnologo ← 1200000 
-	ValProfesional ← 2000000 
-
-//INGRESAR DATOS CORRESPONDIENTES A INSCRITOS 
-
-	Escribir "Resumen de precios base de matrícula:" 
-	Escribir "Técnico: ", ValTecnico 
-	Escribir "Tecnólogo: ", ValTecnologo 
-	Escribir "Profesional: ", ValProfesional 
-
-	Escribir " " Escribir "Ingrese el nombre del estudiante:" 
-	Leer Nombre 
-
+	
+	//ASIGNAR VALORES 
+	ValTecnico = 800000
+	ValTecnologo = 1200000 
+	ValProfesional = 2000000 
+	PendienteAcademico = Falso
+	
+	//INGRESAR DATOS CORRESPONDIENTES A INSCRITOS 
+	
+	Escribir "Ingrese el nombre del estudiante:" 
+	Leer Nombre
+	
+	Mientras Nombre == "" Hacer
+		Escribir "Este espacio no puede estar vacio"
+	FinMientras
+	
+	Limpiar Pantalla
+	
 	Escribir "Ingrese el número de identificación (ID):"
-	Leer ID 
-
-	Escribir "Ingrese el nivel académico (tecnico, tecnologo o 	profesional):"
-	Leer NivelAcademico
-
-
-	Si NivelAcademico = "tecnico" Entonces 
-		Monto ← ValTecnico 
-	SiNo
-		Si NivelAcademico = "tecnologo" Entonces 
-			Monto ←ValTecnologo 
-		SiNo 
-			Si NivelAcademico = "profesional" Entonces 
-				Monto ← ValProfesional 
-			FinSi 
-		FinSi 
-	FinSi 
-
-
+	Leer ID
+	
+	Mientras ID == "" Hacer
+		Escribir "Este espacio no puede estar vacio"
+	FinMientras
+	
+	Limpiar Pantalla
+	
+	Repetir
+		Escribir "================================================"
+		Escribir "=         PROGRAMA ACADÉMICO A INSCRIBIR       ="
+		Escribir "================================================"
+		Escribir "=  1.  TÉCNICO                                 ="
+		Escribir "=  2.  TECNÓLOGO                               ="
+		Escribir "=  3.  PROFESIONAL                             ="
+		Escribir "=  4.  Salir                                   ="
+		Escribir "================================================"
+		Escribir "Ingrese el nivel académico"
+		Leer NivelAcademico
+		Si NivelAcademico > 3 o NivelAcademico < 1 Entonces
+			
+			Limpiar Pantalla
+			
+			Escribir "!!! Error, ingrese nuevamente el nivel academico !!!"
+		FinSi
+		
+	Hasta Que NivelAcademico == 1 o NivelAcademico == 2 o NivelAcademico == 3
+	
+	
+	
+	
+	Limpiar Pantalla
+	//REALIZAMOS LAS VALIDACIONES
+	
+	Segun NivelAcademico Hacer
+		1: // Tecnico
+			Monto = ValTecnico
+		2: // Tecnologo
+			Monto = ValTecnologo
+		3: // Profesional
+			Monto = ValProfesional
+	FinSegun
+	
 	Escribir "Ingrese el número de semestre a inscribir:" 
 	Leer Semestre
-
- 	Escribir "Ingrese el promedio del período anterior:" 
-	Leer 	PromedioAnterior 
-
-	Escribir "¿Tiene materias pendientes del período anterior 	(VERDADERO / FALSO): " 
-	Leer PendienteAcademico 
-
-//REALIZAR VALIDACIONES 
-
-	Si Semestre = 1 Entonces 
-		Descuento ← "Estudiante nuevo" 
-		Monto ← Monto * 0.95 
+	
+	Si Semestre > 1 Entonces
+		
+ 		Escribir "Ingrese el promedio del período anterior:" 
+		Leer PromedioAnterior 
+		
+		Escribir "¿Tiene materias pendientes del período anterior (VERDADERO / FALSO): " 
+		Leer PendienteAcademico
+	FinSi 
+	
+	Si Semestre == 1 Entonces 
+		Descuento <- "Estudiante nuevo -5%" 
+		Monto <- redon(Monto * 0.95)
 	SiNo 
-		Si PromedioAnterior >= 4.5 Entonces 
-			Descuento ← "Promedio superior" 
-			Monto ← Monto * 0.90 
-		SiNo 
-			Si PendienteAcademico = VERDADERO Entonces 					Descuento ← "Pendiente Académico" 
-				Monto ← Monto * 1.15 
-			FinSi 
+		Si PromedioAnterior >= 4.5 Y PendienteAcademico = Falso Entonces 
+			Descuento <- "Promedio superior -10%" 
+			Monto <- redon(Monto * 0.90)
+		SiNo 			
+			Descuento <- "Pendiente Académico +15%" 
+			Monto <- redon(Monto * 1.15) 
 		FinSi 
 	FinSi 
-
+	
+	//IMPRIMIMOS LA INFORMACION
 	Escribir " " 
-	Escribir “==============================================" 
+	Escribir "==============================================" 
 	Escribir " RESULTADOS DE MATRÍCULA" 
 	Escribir "==============================================" 
 	Escribir "Nombre del estudiante: ", Nombre 
 	Escribir "ID del estudiante: ", ID 
 	Escribir "Semestre actual: ", Semestre 
+	Escribir "Total a Pagar: ", Monto
 	Escribir "Descuento o recargo aplicado: ", Descuento
-
+	
 FinAlgoritmo
+
